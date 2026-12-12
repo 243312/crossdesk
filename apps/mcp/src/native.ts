@@ -27,6 +27,7 @@ function nativeEnvironment(): NodeJS.ProcessEnv {
     "CROSSDESK_NETWORK_PROXY",
     "CROSSDESK_PROXY_USERNAME",
     "CROSSDESK_PROXY_PASSWORD",
+    "CROSSDESK_FORCE_RELAY",
     "SSL_CERT_FILE",
     "SSL_CERT_DIR",
   ])

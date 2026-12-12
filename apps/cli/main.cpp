@@ -1133,6 +1133,10 @@ int main(int argc, char **argv) {
     }
     SessionOptions options;
     options.network_proxy = Env("CROSSDESK_NETWORK_PROXY");
+    // Muse VM egress cannot use direct/UDP candidates; when a proxy is
+    // configured (or CROSSDESK_FORCE_RELAY=1), force TURN relay candidates.
+    options.force_relay = Env("CROSSDESK_FORCE_RELAY") == "1" ||
+                          !options.network_proxy.empty();
     options.proxy_username = Env("CROSSDESK_PROXY_USERNAME");
     options.proxy_password = Env("CROSSDESK_PROXY_PASSWORD");
     options.diagnostic_directory = DiagnosticDirectory();
